@@ -61,7 +61,7 @@ export function CatalogView() {
   }, [data, family, toddOnly, query, indicatorLabel, familyLabel]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.indicators.title)}
         subtitle={interpolate(t((d) => d.indicators.subtitle), {
@@ -108,10 +108,10 @@ export function CatalogView() {
             onClick={() => setFamily(null)}
             aria-pressed={family === null}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs transition-colors",
+              "border px-3 py-1.5 text-sm transition-colors",
               family === null
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-transparent text-foreground/80 hover:border-foreground hover:text-foreground",
             )}
           >
             {t((d) => d.indicators.familyAll)}
@@ -123,10 +123,10 @@ export function CatalogView() {
               onClick={() => setFamily(family === f ? null : f)}
               aria-pressed={family === f}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs transition-colors",
+                "border px-3 py-1.5 text-sm transition-colors",
                 family === f
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-transparent text-foreground/80 hover:border-foreground hover:text-foreground",
               )}
             >
               {familyLabel(f)}

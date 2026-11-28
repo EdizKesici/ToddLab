@@ -171,7 +171,7 @@ export function FoundingCaseChart() {
                 offset: 8,
                 style: {
                   fill: "var(--muted-foreground)",
-                  fontSize: 10,
+                  fontSize: 11,
                   textAnchor: "middle",
                 },
               }}

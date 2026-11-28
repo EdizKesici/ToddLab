@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Sparkles } from "lucide-react";
+import { ArrowRight, Github } from "lucide-react";
 import Link from "next/link";
 import { WitnessTag } from "@/components/shared/badges";
 import { PageHeader } from "@/components/shared/page-header";
@@ -33,21 +33,15 @@ function NumberedSection({
       aria-labelledby={`method-s${index}`}
       className="py-10 first:pt-2 last:pb-0 sm:py-12"
     >
-      <div className="flex items-baseline gap-3 sm:gap-4">
-        <span
-          aria-hidden
-          className="tnum font-serif-display text-xl font-semibold text-primary/60 sm:text-2xl"
-        >
-          {String(index).padStart(2, "0")}
-        </span>
+      <div className="grid gap-5 border-t-2 border-rule pt-5 lg:grid-cols-12 lg:gap-12">
         <h2
           id={`method-s${index}`}
-          className="font-serif-display text-xl font-semibold tracking-tight sm:text-2xl"
+          className="font-serif-display text-3xl font-bold leading-tight lg:col-span-4"
         >
           {title}
         </h2>
+        <div className="max-w-3xl space-y-5 text-base leading-relaxed lg:col-span-8">{children}</div>
       </div>
-      <div className="mt-4 max-w-3xl space-y-5 sm:pl-12">{children}</div>
     </motion.section>
   );
 }
@@ -56,7 +50,7 @@ function NumberedSection({
 function SeriesLegend() {
   const { t } = useI18n();
   return (
-    <div className="flex w-fit flex-wrap items-center gap-x-8 gap-y-3 rounded-lg border bg-card px-4 py-3">
+    <div className="flex w-fit flex-wrap items-center gap-x-8 gap-y-3 bg-secondary px-4 py-3">
       <span className="inline-flex items-center gap-2 text-sm">
         <span
           aria-hidden
@@ -84,13 +78,13 @@ export function MethodView() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.method.title)}
         subtitle={t((d) => d.method.subtitle)}
       />
 
-      <div className="divide-y divide-border/70 border-t border-border/70">
+      <div>
         <NumberedSection index={1} title={t((d) => d.method.s1Title)}>
           <BodyText>{t((d) => d.method.s1Body)}</BodyText>
         </NumberedSection>
@@ -128,12 +122,6 @@ export function MethodView() {
           <Card>
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif-display text-lg sm:text-xl">
-                <span
-                  aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
-                >
-                  <Sparkles className="h-4 w-4" />
-                </span>
                 {t((d) => d.method.scoreComingTitle)}
               </CardTitle>
             </CardHeader>

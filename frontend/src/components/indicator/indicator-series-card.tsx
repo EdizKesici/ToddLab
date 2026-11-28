@@ -345,12 +345,12 @@ export function IndicatorSeriesCard({
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="has-data-[slot=card-action]:grid-cols-1">
         <CardTitle className="font-serif-display text-lg">
           {t((d) => d.indicators.seriesTitle)}
         </CardTitle>
         <CardDescription>{t((d) => d.indicators.seriesPick)}</CardDescription>
-        <CardAction className="flex flex-wrap items-center gap-3 max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:justify-self-start">
+        <CardAction className="col-start-1 row-span-1 row-start-3 flex flex-wrap items-center gap-3 justify-self-start">
           {sexSplit && <SexToggle value={sex} onChange={onSexChange} />}
           <div className="flex items-center gap-1.5">
             <Switch
@@ -400,7 +400,7 @@ export function IndicatorSeriesCard({
         ) : (
           <>
             {base100 && !indexing ? (
-              <div className="rounded-md border border-amber-500/40 bg-amber-500/5 px-3 py-2.5 text-xs text-amber-700 dark:text-amber-400">
+              <div className="rounded-md border border-border bg-secondary px-3 py-2.5 text-xs text-foreground">
                 {t((d) => d.indicators.base100Unavailable)}
               </div>
             ) : (

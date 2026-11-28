@@ -86,7 +86,7 @@ export function ScoreDeltaPanel({
       ) : result.refused ? (
         <div
           role="note"
-          className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
+          className="flex items-start gap-2 rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground"
         >
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
@@ -101,13 +101,13 @@ export function ScoreDeltaPanel({
         <>
           <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
             <div>
-              <div className="text-xs uppercase tracking-wide text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 {t((d) => d.score.deltaTitle)}
               </div>
               <div
                 className={cn(
                   "tnum font-serif-display text-4xl font-semibold tracking-tight",
-                  (result.delta ?? 0) >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400",
+                  (result.delta ?? 0) >= 0 ? "text-foreground" : "text-primary",
                 )}
               >
                 {(result.delta ?? 0) >= 0 ? "+" : ""}
@@ -140,7 +140,7 @@ export function ScoreDeltaPanel({
                     <div
                       className={cn(
                         "absolute inset-y-0 rounded",
-                        d.term >= 0 ? "bg-emerald-500/70" : "bg-red-500/70",
+                        d.term >= 0 ? "bg-foreground" : "bg-primary",
                       )}
                       style={
                         d.term >= 0
@@ -152,14 +152,14 @@ export function ScoreDeltaPanel({
                   <span
                     className={cn(
                       "tnum w-16 shrink-0 text-right font-medium",
-                      d.term >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-red-700 dark:text-red-400",
+                      d.term >= 0 ? "text-foreground" : "text-primary",
                     )}
                   >
                     {fmtDecimal(d.term, 2, lang, { signed: true })}
                   </span>
                   <Badge
                     variant="outline"
-                    className="hidden h-4 shrink-0 px-1.5 text-[10px] font-normal text-muted-foreground tnum lg:inline-flex"
+                    className="hidden h-4 shrink-0 px-1.5 text-[11px] font-normal text-muted-foreground tnum lg:inline-flex"
                     title={`${d.n1} (${d.obs1}) → ${d.n2} (${d.obs2})`}
                   >
                     {d.obs1 !== d.n1 ? d.obs1 : ""}→{d.obs2}

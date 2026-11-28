@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Scale, TrendingUp } from "lucide-react";
 import {
   CartesianGrid,
   Line,
@@ -97,7 +96,7 @@ function Segmented<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex rounded-lg bg-muted p-0.5"
+      className="inline-flex bg-secondary p-0.5"
     >
       {options.map((o) => (
         <button
@@ -106,10 +105,10 @@ function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             value === o.value
-              ? "bg-background font-medium text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
+              ? "bg-foreground font-medium text-background"
+              : "text-foreground/75 hover:text-foreground",
           )}
         >
           {o.label}
@@ -122,10 +121,10 @@ function Segmented<T extends string>({
 function CoveragePill({ coverage, n, total }: { coverage: number; n: number; total: number | null }) {
   const tone =
     coverage >= 0.9
-      ? "border-emerald-600/30 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400"
+      ? "border-border bg-secondary text-foreground"
       : coverage >= 0.7
-        ? "border-amber-600/30 bg-amber-600/10 text-amber-700 dark:text-amber-400"
-        : "border-orange-600/30 bg-orange-600/10 text-orange-700 dark:text-orange-400";
+        ? "border-border bg-secondary text-foreground"
+        : "border-primary bg-transparent text-primary";
   return (
     <Badge variant="outline" className={cn("gap-1 font-normal tnum", tone)}>
       {fmtCoverage(coverage)}
@@ -223,7 +222,7 @@ export function ScoreView() {
   }, [rows, filter, labelOf]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.score.title)}
         subtitle={t((d) => d.score.subtitle)}
@@ -304,7 +303,6 @@ export function ScoreView() {
             <CardHeader className="pb-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <CardTitle className="flex items-center gap-2 font-serif-display text-lg">
-                  <Scale className="h-4 w-4 text-primary" />
                   {t((d) => d.score.title)} · {data.year}
                 </CardTitle>
                 <div className="flex flex-wrap items-center gap-2">
@@ -329,8 +327,8 @@ export function ScoreView() {
               ) : (
                 <div className="max-h-[520px] overflow-y-auto slim-scroll rounded-lg border">
                   <table className="w-full text-sm">
-                    <thead className="sticky top-0 z-10 bg-muted/90 backdrop-blur-sm">
-                      <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <thead className="sticky top-0 z-10 bg-secondary">
+                      <tr className="text-left text-xs text-muted-foreground">
                         <th className="w-14 px-3 py-2 font-medium">#</th>
                         <th className="px-3 py-2 font-medium">{t((d) => d.score.tableCountry)}</th>
                         <th className="px-3 py-2 text-right font-medium">{t((d) => d.score.tableScore)}</th>
@@ -375,7 +373,6 @@ export function ScoreView() {
           <Card id="compare" className="mt-6 scroll-mt-20">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 font-serif-display text-lg">
-                <TrendingUp className="h-4 w-4 text-primary" aria-hidden />
                 {t((d) => d.score.compareTitle)}
               </CardTitle>
             </CardHeader>
@@ -701,7 +698,7 @@ function ScoreCompareChart({
             {!gapYear.comparable && (
               <Badge
                 variant="outline"
-                className="border-amber-600/30 bg-amber-600/10 font-normal text-amber-700 dark:text-amber-400"
+                className="border-border bg-secondary font-normal text-foreground"
               >
                 {t((d) => d.score.compareNotComparable)}
               </Badge>

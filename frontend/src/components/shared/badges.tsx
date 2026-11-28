@@ -7,7 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ArrowDownRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useI18n, useFamilyLabel } from "@/lib/toddlab/i18n";
 import { cn } from "@/lib/utils";
 
@@ -19,9 +19,8 @@ export function ToddCoreBadge({ compact = false }: { compact?: boolean }) {
         <TooltipTrigger asChild>
           <Badge
             variant="outline"
-            className="border-primary/40 bg-primary/5 text-primary gap-1"
+            className="border-primary text-primary gap-1"
           >
-            <BookOpen className="h-3 w-3" />
             {compact ? "T" : t((d) => d.common.toddCore)}
           </Badge>
         </TooltipTrigger>
@@ -52,12 +51,11 @@ export function ReliabilityBadge({
       variant="secondary"
       className={cn(
         "gap-1 font-normal",
-        level === "medium" && "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-        level === "low" && "bg-destructive/10 text-destructive",
+        level === "medium" && "bg-transparent border-border text-foreground",
+        level === "low" && "bg-transparent border-primary text-primary",
         className,
       )}
     >
-      <ShieldCheck className="h-3 w-3" />
       {label}
     </Badge>
   );

@@ -22,7 +22,7 @@ export function CountryView() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <LoadingBlock label={t((d) => d.common.loading)} className="min-h-72" />
       </div>
     );
@@ -30,7 +30,7 @@ export function CountryView() {
 
   if (isError || !data) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <ErrorBlock onRetry={() => refetch()} className="min-h-72" />
         <div className="mt-4 text-center">
           <Button asChild variant="outline" size="sm">
@@ -50,7 +50,7 @@ export function CountryView() {
   ).length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       {/* Breadcrumb */}
       <div className="mb-4">
         <Button asChild variant="ghost" size="sm" className="-ml-2 gap-1.5 text-muted-foreground">
@@ -98,7 +98,7 @@ export function CountryView() {
           {entity.formerly_part_of && (
             <Badge
               variant="outline"
-              className="gap-1 border-amber-500/40 bg-amber-500/5 px-2 py-1 text-amber-700 dark:text-amber-400"
+              className="gap-1 border-border bg-secondary px-2 py-1 text-foreground"
             >
               <TriangleAlert className="h-3 w-3" />
               {entity.formerly_part_of.union_entity_id === "ussr"
@@ -113,7 +113,7 @@ export function CountryView() {
         {entity.formerly_part_of && (
           <div
             role="note"
-            className="mt-4 max-w-3xl rounded-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
+            className="mt-4 max-w-3xl rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground"
           >
             <TriangleAlert className="mr-2 inline h-4 w-4 align-[-3px]" />
             {interpolate(t((d) => d.countries.formerUnionWarning), {

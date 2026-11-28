@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CalendarClock, ChevronDown, GitCompareArrows, Scale, Sparkles } from "lucide-react";
+import { CalendarClock, ChevronDown, GitCompareArrows } from "lucide-react";
 import {
   CartesianGrid,
   Line,
@@ -190,7 +190,6 @@ export function ScoreCard({ entityId }: { entityId: string }) {
       <Card>
         <CardContent className="flex flex-col gap-1.5 p-6">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-muted-foreground" />
             <h3 className="font-serif-display text-lg font-semibold tracking-tight">
               {t((d) => d.score.title)}
             </h3>
@@ -229,7 +228,6 @@ export function ScoreCard({ entityId }: { entityId: string }) {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Scale className="h-4 w-4 text-primary" aria-hidden />
               <h3 className="font-serif-display text-lg font-semibold tracking-tight">
                 {t((d) => d.score.title)}
               </h3>
@@ -311,7 +309,7 @@ export function ScoreCard({ entityId }: { entityId: string }) {
                 {carriedAtYear !== null && carriedAtYear > 0 && (
                   <Badge
                     variant="outline"
-                    className="border-amber-600/40 bg-amber-600/10 font-normal text-amber-700 dark:text-amber-400"
+                    className="border-border bg-secondary font-normal text-foreground"
                   >
                     {interpolate(t((d) => d.score.carriedShare), {
                       p: fmtPct1(carriedAtYear, lang),
@@ -344,7 +342,7 @@ export function ScoreCard({ entityId }: { entityId: string }) {
             ) : (
               <div
                 role="note"
-                className="rounded-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
+                className="rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground"
               >
                 <div className="font-medium">{t((d) => d.score.notEmitted)}</div>
                 <div className="mt-0.5 text-xs">
@@ -529,7 +527,7 @@ function SegmentedMini<T extends string>({
   ariaLabel: string;
 }) {
   return (
-    <div role="group" aria-label={ariaLabel} className="inline-flex rounded-lg bg-muted p-0.5">
+    <div role="group" aria-label={ariaLabel} className="inline-flex bg-secondary p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
@@ -537,10 +535,10 @@ function SegmentedMini<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-md px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "px-2.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             value === o.value
-              ? "bg-background font-medium text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
+              ? "bg-foreground font-medium text-background"
+              : "text-foreground/75 hover:text-foreground",
           )}
         >
           {o.label}

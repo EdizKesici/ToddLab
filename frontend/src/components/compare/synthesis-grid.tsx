@@ -120,8 +120,8 @@ export function RankBadge({
       title={title}
       className={cn(
         "tnum justify-center min-w-8",
-        rank === 1 && "bg-chart-8/15 text-chart-8 border-chart-8/30",
-        rank === n && n > 1 && "bg-primary/10 text-primary border-primary/30",
+        rank === 1 && "bg-foreground text-background border-foreground",
+        rank === n && n > 1 && "bg-transparent text-primary border-primary",
         rank !== 1 && rank !== n && "text-muted-foreground",
         className,
       )}
@@ -394,7 +394,7 @@ function SynthesisHeadCell({ metricId }: { metricId: string }) {
         {label}
       </span>
       {entry && (
-        <span className="block text-[10px] font-normal text-muted-foreground">
+        <span className="block text-[11px] font-normal text-muted-foreground">
           {unitLabel(entry.unit)}
         </span>
       )}

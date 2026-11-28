@@ -74,7 +74,7 @@ export default function IndicatorDetailView() {
 function DetailRouteFallback() {
   const { t } = useI18n();
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <LoadingBlock label={t((d) => d.common.loading)} />
     </main>
   );
@@ -114,7 +114,7 @@ function IndicatorDetailRoute() {
   /* --------------------------------- States --------------------------------- */
   if (isLoading || (!meta && !error)) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <LoadingBlock label={t((d) => d.common.loading)} />
       </main>
     );
@@ -122,7 +122,7 @@ function IndicatorDetailRoute() {
 
   if (status === 404) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <EmptyBlock message={t((d) => d.common.noData)} />
       </main>
     );
@@ -130,7 +130,7 @@ function IndicatorDetailRoute() {
 
   if (status === 503) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <PageHeader title={headerLabel}>
           <div className="flex flex-wrap items-center gap-2">
             {catalogItem && <FamilyBadge family={catalogItem.family} />}
@@ -158,7 +158,7 @@ function IndicatorDetailRoute() {
 
   if (!meta) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <ErrorBlock onRetry={() => refetch()} />
       </main>
     );
@@ -248,7 +248,7 @@ function DetailContent({
   const description = indicatorDescription(meta.id);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader title={headerLabel}>
         <div className="flex flex-wrap items-center gap-2">
           <FamilyBadge family={meta.family} />
@@ -264,7 +264,7 @@ function DetailContent({
                 <TooltipTrigger asChild>
                   <Badge
                     variant="outline"
-                    className="gap-1 border-amber-500/50 text-amber-700 dark:text-amber-400"
+                    className="gap-1 border-border text-foreground"
                   >
                     <Repeat2 className="h-3 w-3" />
                     ICD

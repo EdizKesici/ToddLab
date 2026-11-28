@@ -198,7 +198,7 @@ export function GlobalSearch() {
         <span className="hidden lg:inline">
           {t((d) => d.common.searchAnything)}
         </span>
-        <kbd className="pointer-events-none hidden lg:inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+        <kbd className="pointer-events-none hidden lg:inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[11px] font-medium text-muted-foreground">
           {navigatorPlatformKey()}K
         </kbd>
       </button>

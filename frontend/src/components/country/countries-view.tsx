@@ -38,7 +38,7 @@ function EntityCard({
     >
       <a
         href={`/countries/${entity.entity_id}`}
-        className="group block h-full rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group block h-full border-t-2 border-rule bg-card p-4 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="flex items-start justify-between gap-2">
           <span className="font-medium leading-tight group-hover:text-primary transition-colors">
@@ -54,7 +54,7 @@ function EntityCard({
           {entity.formerly_part_of && (
             <Badge
               variant="outline"
-              className="gap-1 border-amber-500/40 bg-amber-500/5 text-amber-700 dark:text-amber-400"
+              className="gap-1 border-border bg-secondary text-foreground"
             >
               <TriangleAlert className="h-3 w-3" />
               {entity.formerly_part_of.union_entity_id === "ussr"
@@ -116,7 +116,7 @@ export function CountriesView() {
   const total = data?.entities.length ?? 0;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.countries.title)}
         subtitle={interpolate(t((d) => d.countries.subtitle), {

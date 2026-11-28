@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, TrendingUp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorBlock, LoadingBlock } from "@/components/shared/states";
 import { interpolate, useEntityLabel, useI18n } from "@/lib/toddlab/i18n";
@@ -73,7 +73,7 @@ function MoversColumn({
     <div className="min-w-0 space-y-2">
       <h4 className="flex items-center gap-1.5 text-sm font-medium">
         <Icon
-          className={cn("h-4 w-4", tone === "up" ? "text-emerald-600" : "text-orange-600")}
+          className={cn("h-4 w-4", tone === "up" ? "text-foreground" : "text-primary")}
           aria-hidden
         />
         {title}
@@ -96,10 +96,10 @@ function MoversColumn({
               {Math.sign(r.score_to - r.score_from) !== Math.sign(r.delta) ||
               Math.abs(r.score_to - r.score_from - r.delta) > 2 ? (
                 <div
-                  className="text-xs text-amber-700 dark:text-amber-400"
+                  className="text-xs text-primary"
                   title={t((d) => d.score.moversMixedTip)}
                 >
-                  ⚠ {t((d) => d.score.moversMixed)}
+                  {t((d) => d.score.moversMixed)}
                 </div>
               ) : null}
               <div
@@ -108,7 +108,7 @@ function MoversColumn({
                 title={signed(r.delta, lang)}
               >
                 <div
-                  className={cn("h-full rounded-full", tone === "up" ? "bg-emerald-600/70" : "bg-orange-600/70")}
+                  className={cn("h-full rounded-full", tone === "up" ? "bg-foreground" : "bg-primary")}
                   style={{ width: `${Math.min(100, (Math.abs(r.delta) / Math.max(maxAbs, 0.01)) * 100)}%` }}
                 />
               </div>
@@ -116,7 +116,7 @@ function MoversColumn({
             <span
               className={cn(
                 "tnum text-right text-base font-semibold",
-                r.delta > 0 ? "text-emerald-700 dark:text-emerald-400" : r.delta < 0 ? "text-orange-700 dark:text-orange-400" : "",
+                r.delta > 0 ? "text-foreground" : r.delta < 0 ? "text-primary" : "",
               )}
             >
               {signed(r.delta, lang)}
@@ -176,7 +176,6 @@ export function ScoreMovers({
     <Card className="mt-6">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 font-serif-display text-lg">
-          <TrendingUp className="h-4 w-4 text-primary" aria-hidden />
           {t((d) => d.score.moversTitle)}
         </CardTitle>
       </CardHeader>

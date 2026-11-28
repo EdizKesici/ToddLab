@@ -1,25 +1,30 @@
-"use client";
+import { HomeView } from "@/components/home/home-view";
+import { getPredictions } from "@/lib/toddlab/store";
 
-import { Hero } from "@/components/home/hero";
-import { ScoreTeaser } from "@/components/score/score-teaser";
-import { StatsBand } from "@/components/home/stats-band";
-import { TeaserCards } from "@/components/home/teaser-cards";
+// Reads the backend payload at request time (predictions.json), like /predictions.
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
+  const { meta, books } = getPredictions();
+  const firstBook = books[0];
+  const firstPrediction = firstBook?.predictions[0] ?? null;
   return (
-    <div>
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Hero />
-      </div>
-
-      <StatsBand />
-
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <TeaserCards />
-        <div className="mt-6 sm:mt-8">
-          <ScoreTeaser />
-        </div>
-      </div>
-    </div>
+    <HomeView
+      predictions={{
+        n: meta.n_predictions,
+        books: meta.n_books,
+        verdicts: meta.verdicts,
+        first:
+          firstBook && firstPrediction
+            ? {
+                book: firstBook.title,
+                year: firstBook.year,
+                text: firstPrediction.text,
+                textFr: firstPrediction.text_fr,
+                verdict: firstPrediction.verdict,
+              }
+            : null,
+      }}
+    />
   );
 }

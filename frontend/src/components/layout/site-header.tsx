@@ -1,6 +1,5 @@
 "use client";
 
-import { Activity } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useI18n } from "@/lib/toddlab/i18n";
@@ -24,18 +23,16 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground transition-transform group-hover:scale-105">
-            <Activity className="h-4 w-4" strokeWidth={2.5} />
-          </span>
-          <span className="font-serif-display text-lg font-semibold tracking-tight">
-            Todd<span className="text-primary">Lab</span>
-          </span>
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-6 px-5 sm:px-8 lg:px-12">
+        <Link
+          href="/"
+          className="font-condensed shrink-0 text-2xl font-extrabold tracking-[-0.03em] transition-colors hover:text-primary"
+        >
+          ToddLab
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
           {NAV.map((item) => {
             const active =
               item.href === "/"
@@ -45,11 +42,12 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-sm transition-colors",
+                  "px-2.5 py-1.5 text-[15px] underline-offset-[7px] decoration-2 transition-colors lg:px-3",
                   active
-                    ? "bg-accent text-accent-foreground font-medium"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
+                    ? "font-semibold text-foreground underline decoration-primary"
+                    : "text-foreground/70 hover:text-foreground hover:underline hover:decoration-border",
                 )}
               >
                 {t((d) => d.nav[item.key as keyof typeof d.nav] as string)}
@@ -68,7 +66,7 @@ export function SiteHeader() {
       {/* Mobile nav */}
       <nav
         aria-label="Mobile"
-        className="md:hidden flex items-center gap-1 overflow-x-auto px-3 pb-2 slim-scroll"
+        className="lg:hidden flex items-center gap-1 overflow-x-auto px-3 pb-2.5 slim-scroll"
       >
         {NAV.map((item) => {
           const active =
@@ -77,11 +75,12 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors",
+                "whitespace-nowrap px-2.5 py-1.5 text-sm underline-offset-[6px] decoration-2 transition-colors",
                 active
-                  ? "bg-accent text-accent-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground",
+                  ? "font-semibold text-foreground underline decoration-primary"
+                  : "text-foreground/70 hover:text-foreground",
               )}
             >
               {t((d) => d.nav[item.key as keyof typeof d.nav] as string)}

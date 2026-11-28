@@ -72,7 +72,7 @@ function IndicatorCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.22, delay: Math.min((index % 6) * 0.03, 0.2) }}
-      className="group relative flex h-full flex-col rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
+      className="group relative flex h-full flex-col border-t-2 border-rule bg-card p-4 transition-colors hover:bg-accent"
     >
       <div className="flex items-start justify-between gap-2">
         <Link

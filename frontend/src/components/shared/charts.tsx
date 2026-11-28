@@ -27,7 +27,7 @@ export function ChartTooltipShell({
   rows: { label: React.ReactNode; value: React.ReactNode; color?: string; dashed?: boolean }[];
 }) {
   return (
-    <div className="rounded-lg border bg-popover text-popover-foreground shadow-md px-3 py-2 text-xs max-w-72">
+    <div className="border-t-2 border-rule bg-popover text-popover-foreground shadow-md px-3 py-2 text-sm max-w-72">
       <div className="mb-1.5 font-semibold">{title}</div>
       <div className="space-y-1">
         {rows.map((r, i) => (

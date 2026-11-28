@@ -23,15 +23,15 @@ import { useEntityLabel, useI18n, useUnitLabel } from "@/lib/toddlab/i18n";
 import { cn } from "@/lib/utils";
 
 /**
- * 5 fixed color bins, best → worst (teal → terracotta harmony).
- * Fixed hex colors: they sit on the same mid-luminance band in light and dark.
+ * 5 fixed color bins, best → worst: slate ink → paper grey → correction red.
+ * Diverging in lightness (dark, light, dark) so it reads on both themes.
  */
 const BIN_COLORS_BEST_TO_WORST = [
-  "#0f766e",
-  "#5e8a68",
-  "#a08d5f",
-  "#c07a4a",
-  "#b8431f",
+  "#33495a",
+  "#7c8c96",
+  "#b8b2a6",
+  "#cf6f68",
+  "#b8141f",
 ] as const;
 
 const MAP_W = 780;
@@ -354,7 +354,7 @@ export function WorldMap({
               )}
             </p>
           ) : nData > 0 && nData < 10 ? (
-            <p className="text-xs text-amber-700 dark:text-amber-400">
+            <p className="text-xs text-foreground">
               {t((d) => d.indicators.mapSparse).replace("{n}", String(nData))}
             </p>
           ) : null}

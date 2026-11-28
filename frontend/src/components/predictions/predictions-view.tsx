@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 const TABLE_URL = "https://github.com/EdizKesici/ToddLab/blob/main/docs/todd_predictions.md";
 
 const VERDICT_STYLE: Record<PredictionVerdict, { Icon: typeof CircleCheck; className: string }> = {
-  verified: { Icon: CircleCheck, className: "text-emerald-600 dark:text-emerald-400" },
-  partial: { Icon: CircleDot, className: "text-amber-600 dark:text-amber-400" },
-  not_realized: { Icon: CircleX, className: "text-red-600 dark:text-red-400" },
+  verified: { Icon: CircleCheck, className: "text-foreground" },
+  partial: { Icon: CircleDot, className: "text-witness" },
+  not_realized: { Icon: CircleX, className: "text-primary" },
 };
 
 export function PredictionsView({ data }: { data: PredictionsPayload }) {
@@ -24,14 +24,14 @@ export function PredictionsView({ data }: { data: PredictionsPayload }) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.predictions.title)}
         subtitle={t((d) => d.predictions.subtitle)}
       />
 
       <div className="mb-10 space-y-3">
-        <p className="text-sm text-muted-foreground">
+        <p className="tnum text-base font-semibold">
           {interpolate(t((d) => d.predictions.count), {
             n: data.meta.n_predictions,
             b: data.meta.n_books,
@@ -39,7 +39,7 @@ export function PredictionsView({ data }: { data: PredictionsPayload }) {
         </p>
         <ul
           aria-label={t((d) => d.predictions.legendTitle)}
-          className="flex w-fit flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border bg-card px-4 py-3 text-sm"
+          className="flex w-fit flex-wrap items-center gap-x-6 gap-y-2 text-base"
         >
           {(Object.keys(VERDICT_STYLE) as PredictionVerdict[]).map((v) => {
             const { Icon, className } = VERDICT_STYLE[v];
@@ -53,32 +53,36 @@ export function PredictionsView({ data }: { data: PredictionsPayload }) {
         </ul>
       </div>
 
-      <div className="space-y-10">
+      <div className="space-y-14">
         {data.books.map((book) => (
-          <section key={book.label} aria-labelledby={`book-${book.label}`}>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b pb-2">
+          <section
+            key={book.label}
+            aria-labelledby={`book-${book.label}`}
+            className="grid gap-4 border-t-2 border-rule pt-4 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:col-span-4 lg:flex-col lg:gap-1">
               <h2
                 id={`book-${book.label}`}
-                className="font-serif-display text-xl font-semibold tracking-tight sm:text-2xl"
+                className="font-serif-display text-2xl font-bold sm:text-3xl"
               >
                 {book.title}
               </h2>
-              <span className="tnum text-sm text-muted-foreground">{book.year}</span>
-              <span className="ml-auto text-xs text-muted-foreground">
+              <span className="tnum text-base text-muted-foreground">{book.year}</span>
+              <span className="tnum ml-auto text-sm text-muted-foreground lg:ml-0">
                 {book.predictions.length === 1
                   ? t((d) => d.predictions.bookPrediction)
                   : interpolate(t((d) => d.predictions.bookPredictions), { n: book.predictions.length })}
               </span>
             </div>
-            <ul className="mt-3 space-y-2.5">
+            <ul className="space-y-3 lg:col-span-8">
               {book.predictions.map((p, i) => {
                 const { Icon, className } = VERDICT_STYLE[p.verdict];
                 return (
-                  <li key={i} className="flex items-start gap-3 text-[15px] leading-6">
+                  <li key={i} className="flex items-start gap-3 border-b border-border pb-3 text-base leading-relaxed last:border-b-0">
                     <Icon
                       role="img"
                       aria-label={verdictLabel[p.verdict]}
-                      className={cn("mt-0.5 h-4 w-4 shrink-0", className)}
+                      className={cn("mt-1 h-4 w-4 shrink-0", className)}
                     >
                       <title>{verdictLabel[p.verdict]}</title>
                     </Icon>
@@ -91,13 +95,13 @@ export function PredictionsView({ data }: { data: PredictionsPayload }) {
         ))}
       </div>
 
-      <div className="mt-12 max-w-3xl space-y-2 border-t pt-6 text-sm text-muted-foreground">
+      <div className="mt-16 max-w-3xl space-y-3 border-t-2 border-rule pt-6 text-base">
         <p>{t((d) => d.predictions.draftNote)}</p>
         <a
           href={TABLE_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-primary underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold underline decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
         >
           {t((d) => d.predictions.fullTable)}
           <ExternalLink aria-hidden className="h-3.5 w-3.5" />

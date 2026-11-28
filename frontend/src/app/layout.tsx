@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Inter } from "next/font/google";
+import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Providers } from "@/components/providers";
@@ -9,15 +9,12 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { siteUrl } from "@/lib/site-url";
 import { getRequestLang } from "@/lib/toddlab/i18n/server";
 
-const inter = Inter({
-  variable: "--font-inter",
+// One family for the whole site: Archivo, whose width axis gives the
+// condensed cut for headings and the normal cut for text and tables.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK"],
+  axes: ["wdth"],
 });
 
 const geistMono = Geist_Mono({
@@ -68,7 +65,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${fraunces.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col`}
+        className={`${archivo.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
         <Providers initialLang={lang}>
           <SiteHeader />

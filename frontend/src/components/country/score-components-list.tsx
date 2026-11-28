@@ -77,16 +77,16 @@ export function ScoreComponentsList({
                     ×{fmtDecimal(weight, 1, lang, { trim: true })}
                   </span>
                   {c.meta.transform === "log" && (
-                    <Badge variant="outline" className="h-4 px-1.5 text-[10px] font-normal">
+                    <Badge variant="outline" className="h-4 px-1.5 text-[11px] font-normal">
                       {t((d) => d.score.transformLog)}
                     </Badge>
                   )}
                   {c.meta.direction === "target" ? (
-                    <Badge variant="outline" className="h-4 px-1.5 text-[10px] font-normal">
+                    <Badge variant="outline" className="h-4 px-1.5 text-[11px] font-normal">
                       {t((d) => d.score.directionTarget)}
                     </Badge>
                   ) : (
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[11px] text-muted-foreground">
                       {c.meta.direction === "higher"
                         ? t((d) => d.score.directionHigher)
                         : t((d) => d.score.directionLower)}
@@ -95,7 +95,7 @@ export function ScoreComponentsList({
                   {hasValue && age >= 1 && (
                     <Badge
                       variant="outline"
-                      className="h-4 border-amber-600/40 bg-amber-600/10 px-1.5 text-[10px] font-normal text-amber-700 dark:text-amber-400"
+                      className="h-4 border-border bg-secondary px-1.5 text-[11px] font-normal text-foreground"
                       title={interpolate(t((d) => d.score.carryRuleNote), {})}
                     >
                       {interpolate(t((d) => d.score.carryBadge), { year: year - age })}
@@ -104,14 +104,14 @@ export function ScoreComponentsList({
                   {c.meta.source_class === "modelled" && (
                     <Badge
                       variant="outline"
-                      className="h-4 border-sky-600/40 bg-sky-600/10 px-1.5 text-[10px] font-normal text-sky-700 dark:text-sky-400"
+                      className="h-4 border-border bg-secondary px-1.5 text-[11px] font-normal text-foreground"
                     >
                       {t((d) => d.score.modelledComponentBadge)}
                     </Badge>
                   )}
                   {(() => {
                     const rel = reliabilityOf(c.indicator);
-                    return rel && rel !== "high" ? <ReliabilityBadge level={rel} className="h-4 px-1.5 text-[10px]" /> : null;
+                    return rel && rel !== "high" ? <ReliabilityBadge level={rel} className="h-4 px-1.5 text-[11px]" /> : null;
                   })()}
                 </div>
               </div>
@@ -119,7 +119,7 @@ export function ScoreComponentsList({
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
                   {hasValue && (
                     <div
-                      className={cn("h-full rounded-full", age >= 1 ? "bg-amber-500/70" : "bg-primary/70")}
+                      className={cn("h-full rounded-full", age >= 1 ? "bg-witness" : "bg-primary/70")}
                       style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
                     />
                   )}

@@ -759,13 +759,13 @@ export function MetricCard({
                     <span className="inline-flex flex-col items-end leading-tight">
                       {r.valueM !== null && (
                         <span title={provTitle(r.provM)}>
-                          <span className="mr-1 text-[10px] text-muted-foreground">M</span>
+                          <span className="mr-1 text-[11px] text-muted-foreground">M</span>
                           {fmtNumber(r.valueM, unit, lang)}
                         </span>
                       )}
                       {r.valueF !== null && (
                         <span title={provTitle(r.provF)}>
-                          <span className="mr-1 text-[10px] text-muted-foreground">F</span>
+                          <span className="mr-1 text-[11px] text-muted-foreground">F</span>
                           {fmtNumber(r.valueF, unit, lang)}
                         </span>
                       )}
@@ -836,7 +836,7 @@ export function MetricCard({
                   <span className="max-w-36 truncate">
                     {labels.get(r.id) ?? r.id}
                     {r.basis !== "both" && (
-                      <span className="ml-1 text-[10px] font-normal text-muted-foreground">
+                      <span className="ml-1 text-[11px] font-normal text-muted-foreground">
                         {r.basis === "male" ? "M" : "F"}
                       </span>
                     )}
@@ -950,7 +950,7 @@ function ProvenanceLines({ prov, witness }: { prov: Provenance; witness?: boolea
   if (!witness && prov.citation) lines.push(`“${trunc(prov.citation)}”`);
   if (lines.length === 0) return null;
   return (
-    <div className="mt-0.5 space-y-0.5 text-[10px] leading-snug text-muted-foreground">
+    <div className="mt-0.5 space-y-0.5 text-[11px] leading-snug text-muted-foreground">
       {lines.map((l, i) => (
         <div key={i} className={i > 0 ? "italic" : undefined}>
           {l}

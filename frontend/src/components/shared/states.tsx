@@ -17,7 +17,7 @@ export function LoadingBlock({ className, label }: { className?: string; label?:
       role="status"
       aria-live="polite"
     >
-      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      <Loader2 className="h-6 w-6 animate-spin text-foreground" />
       {label ?? "Loading…"}
     </div>
   );

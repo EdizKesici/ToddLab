@@ -74,7 +74,7 @@ export function EntityPicker({
         return (
           <span
             key={id}
-            className="inline-flex items-center gap-1.5 rounded-full border bg-card py-0.5 pl-2 pr-1 text-xs font-medium"
+            className="inline-flex items-center gap-1.5 border bg-card py-1 pl-2 pr-1 text-sm font-medium"
           >
             <span
               aria-hidden
@@ -84,7 +84,7 @@ export function EntityPicker({
             {entityLabel(id, ent?.label)}
             <button
               onClick={() => toggle(id)}
-              className="rounded-full p-0.5 hover:bg-accent transition-colors"
+              className="p-0.5 hover:bg-accent transition-colors"
               aria-label={`Remove ${entityLabel(id, ent?.label)}`}
             >
               <X className="h-3 w-3" />
@@ -100,7 +100,7 @@ export function EntityPicker({
             role="combobox"
             aria-expanded={open}
             disabled={selected.length >= max}
-            className="h-7 gap-1.5 rounded-full text-xs"
+            className="h-8 gap-1.5 text-sm"
           >
             <Search className="h-3 w-3" />
             {t((d) => d.compare.addCountry)}

@@ -23,13 +23,13 @@ export function SexToggle({
       className={className}
       aria-label="Sex"
     >
-      <ToggleGroupItem value="all" size="sm" className="h-7 px-2.5 text-xs">
+      <ToggleGroupItem value="all" size="sm" className="h-7 px-2.5 text-sm">
         {t((d) => d.common.bothSexes)}
       </ToggleGroupItem>
-      <ToggleGroupItem value="male" size="sm" className="h-7 px-2.5 text-xs">
+      <ToggleGroupItem value="male" size="sm" className="h-7 px-2.5 text-sm">
         {t((d) => d.common.male)}
       </ToggleGroupItem>
-      <ToggleGroupItem value="female" size="sm" className="h-7 px-2.5 text-xs">
+      <ToggleGroupItem value="female" size="sm" className="h-7 px-2.5 text-sm">
         {t((d) => d.common.female)}
       </ToggleGroupItem>
     </ToggleGroup>

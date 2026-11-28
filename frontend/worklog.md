@@ -663,3 +663,18 @@ Work Log:
 
 Stage Summary:
 - 519 tests; only external library versions (Recharts 3, WHO API v5) remain.
+
+---
+Task ID: 35
+Agent: Claude Code (Hermes)
+Task: New visual identity, "L'Annuaire" (a printed statistical yearbook).
+
+Work Log:
+- Tokens: cold paper ground, ink text, one correction red for the action and the figure that matters; square corners; no shadow on anything at rest; one family (Archivo, its width axis giving the condensed headings). The old serif headings never rendered (`var(--font-serif)` only existed inside `@theme inline`), so the whole site had been set in Inter.
+- Home rebuilt from the payload: the founding case as a yearbook figure (official Soviet infant mortality beside the UN IGME model, the 1976-1987 blackout printed as `..`, a switch between what was published at the time and the series released later), a contents table with counts read from the catalog, the top ten of both scores, and the verdict tally of the predictions (read server-side from predictions.json).
+- Header (wordmark, underlined active link, full nav from 1024 px) and footer (conventional signs, credits).
+- Every page: one frame (1360 px, equal margins), large condensed page titles, cards as panels under a 2 px ink rule, segmented controls with an ink active state, sentence-case labels, no icon chips or decorative icons, semantic greens/oranges/ambers mapped to ink (up, fine), red (down, low) and neutral notes, map bins slate to red, no text under 11 px.
+- No API route, hook, URL parameter or data file changed.
+
+Stage Summary:
+- tsc 0, eslint 0, build OK; every page checked at 1440, 768 and 390 px (no horizontal overflow), FR/EN and dark mode; score toggle, search dialog, compare presets and CSV export still work.

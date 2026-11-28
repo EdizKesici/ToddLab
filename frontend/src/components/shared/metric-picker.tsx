@@ -69,13 +69,13 @@ export function MetricPicker({
         return (
           <span
             key={id}
-            className="inline-flex max-w-64 items-center gap-1.5 rounded-full border bg-card py-0.5 pl-2 pr-1 text-xs font-medium"
+            className="inline-flex max-w-64 items-center gap-1.5 border bg-card py-1 pl-2 pr-1 text-sm font-medium"
           >
             {ind?.todd_core && <ToddCoreBadge compact />}
             <span className="truncate">{indicatorLabel(id, ind?.label ?? id)}</span>
             <button
               onClick={() => toggle(id)}
-              className="rounded-full p-0.5 hover:bg-accent transition-colors shrink-0"
+              className="p-0.5 hover:bg-accent transition-colors shrink-0"
               aria-label={`Remove ${indicatorLabel(id, ind?.label ?? id)}`}
             >
               <X className="h-3 w-3" />
@@ -91,7 +91,7 @@ export function MetricPicker({
             role="combobox"
             aria-expanded={open}
             disabled={selected.length >= max}
-            className="h-7 gap-1.5 rounded-full text-xs"
+            className="h-8 gap-1.5 text-sm"
           >
             <Plus className="h-3 w-3" />
             {t((d) => d.compare.addMetric)}
@@ -111,7 +111,7 @@ export function MetricPicker({
                   <button
                     onClick={() => onFamilyFilterChange?.(null)}
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-xs border transition-colors",
+                      "px-2 py-0.5 text-xs border transition-colors",
                       !familyFilter
                         ? "bg-primary text-primary-foreground border-primary"
                         : "hover:bg-accent",
@@ -124,7 +124,7 @@ export function MetricPicker({
                       key={f}
                       onClick={() => onFamilyFilterChange?.(f)}
                       className={cn(
-                        "rounded-full px-2 py-0.5 text-xs border transition-colors",
+                        "px-2 py-0.5 text-xs border transition-colors",
                         familyFilter === f
                           ? "bg-primary text-primary-foreground border-primary"
                           : "hover:bg-accent",

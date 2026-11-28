@@ -11,7 +11,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { Info, Sparkles } from "lucide-react";
+import { Info } from "lucide-react";
 import { EntityPicker } from "@/components/shared/entity-picker";
 import { MetricPicker } from "@/components/shared/metric-picker";
 import { PageHeader } from "@/components/shared/page-header";
@@ -278,7 +278,7 @@ function CompareView() {
   const globalError = entities.isError || catalog.isError;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <PageHeader
         title={t((d) => d.compare.title)}
         subtitle={t((d) => d.compare.subtitle)}
@@ -287,8 +287,7 @@ function CompareView() {
       {/* Presets — deliberately OUTSIDE the control frame: they are
           one-click shortcuts, not part of the selection itself. */}
       <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden />
+        <span className="text-sm font-semibold">
           {t((d) => d.compare.presets)}
         </span>
         {PRESETS.map((p) => (
@@ -296,7 +295,7 @@ function CompareView() {
             key={p.key}
             variant="outline"
             size="sm"
-            className="h-7 rounded-full border-dashed px-3 text-xs"
+            className="h-8 px-3 text-sm"
             onClick={() => applyPreset(p)}
           >
             {t((d) => d.compare[p.key])}
@@ -304,12 +303,12 @@ function CompareView() {
         ))}
       </div>
 
-      {/* Control bar — sticky right under the 56px site header */}
-      <Card className="sticky top-14 z-30 mt-3 gap-0 rounded-xl border bg-card/85 py-4 shadow-sm backdrop-blur-md">
+      {/* Control bar — sticky right under the 64px site header */}
+      <Card className="sticky top-16 z-30 mt-3 gap-0 bg-card py-4">
         <CardContent className="space-y-5 px-4 sm:px-5">
           {/* Row 1 — countries */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span className="w-16 shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">
               {t((d) => d.compare.countries)}
             </span>
             <EntityPicker
@@ -321,7 +320,7 @@ function CompareView() {
 
           {/* Row 2 — metrics + mode + witnesses */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span className="w-16 shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">
               {t((d) => d.compare.metrics)}
             </span>
             <MetricPicker
@@ -370,7 +369,7 @@ function CompareView() {
           {/* Row 3 — global year slider (union) or period bounds */}
           {state.mode === "year" ? (
             <div className="flex items-center gap-x-4">
-              <span className="w-16 shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">
                 {t((d) => d.common.year)}
               </span>
               {years.length > 0 ? (
@@ -388,7 +387,7 @@ function CompareView() {
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <span className="w-16 shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">
                 {t((d) => d.common.period)}
               </span>
               <div className="flex items-center gap-2">
@@ -512,7 +511,7 @@ export default function ComparePageView() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+        <div className="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
           <SkeletonRows rows={10} />
         </div>
       }
